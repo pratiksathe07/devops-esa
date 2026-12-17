@@ -1,0 +1,28 @@
+1. npm init // it will ask the pakage name and much more things
+2. create index.js
+3. npm install express
+4. write index.js 
+    const express = require('express');
+    const app = express();
+
+    app.get('/', (req, res) => {
+        res.send('Hello, World!');
+    });
+
+    const PORT = process.env.PORT || 3000;
+
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
+5. run index.js
+6. create dockerfile and write it
+    FROM node:latest
+    WORKDIR /app
+    COPY . .
+    RUN npm install
+    CMD ["node", "index.js"]
+7. run command to buid img
+    docker build-t <folderanem> .
+8. run img to create container
+    
+    
